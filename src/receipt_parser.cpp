@@ -27,7 +27,7 @@ static std::string to_lower(const std::string& s) {
 // ── Price extraction ──────────────────────────────────────────────────────────
 
 // Requires exactly 2 decimal places to avoid matching years, table numbers, etc.
-static const std::regex PRICE_RE(R"(\$?\s*(-?\d{1,3}(?:,\d{3})*\.\d{2}))");
+static const std::regex PRICE_RE(R"(\$?\s*(-?\d{1,3}(?:,\d{3})*\.\d{1,2}))");
 
 static double extract_last_price(const std::string& line) {
     double last = -1.0;
@@ -61,7 +61,8 @@ static FieldType classify(const std::string& lower) {
 
     if (lower.find("tip")            != std::string::npos ||
         lower.find("gratuity")       != std::string::npos ||
-        lower.find("service charge") != std::string::npos)
+        lower.find("service charge") != std::string::npos ||
+        lower.find("fee")            != std::string::npos)
         return FieldType::TIP;
 
     if (lower.find("total")       != std::string::npos ||
@@ -74,8 +75,8 @@ static FieldType classify(const std::string& lower) {
 
 // ── Item name / quantity extraction ──────────────────────────────────────────
 
-static const std::regex TRAILING_PRICE_RE(R"(\s*\$?\s*-?\d{1,3}(?:,\d{3})*\.\d{2}\s*$)");
-static const std::regex QUANTITY_PREFIX_RE(R"(^(\d+)\s*[xX@]\s*)");
+static const std::regex TRAILING_PRICE_RE(R"(\s*\$?\s*-?\d{1,3}(?:,\d{3})*\.\d{1,2}\s*$)");
+static const std::regex QUANTITY_PREFIX_RE(R"(^(\d+)\s*[xX@]?\s+)");
 
 static std::string extract_name(const std::string& line) {
     std::string name = std::regex_replace(line, TRAILING_PRICE_RE, "");

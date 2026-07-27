@@ -1,11 +1,14 @@
 build/
 cmake-build-*/
 .cmake/
+compile_commands.json
 
 *.o
 *.a
 *.dylib
 *.so
+
+*.log
 
 .DS_Store
 .idea/
